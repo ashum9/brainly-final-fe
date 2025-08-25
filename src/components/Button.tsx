@@ -3,7 +3,8 @@ import type { ReactElement } from "react"
 type ButtonProps = {
     text : string , 
     startIcon? : ReactElement,
-    variant : "primary" | "secondary"
+    variant : "primary" | "secondary",
+    onClick? : () => void
 }
 
 const variantFn = {
@@ -13,10 +14,10 @@ const variantFn = {
 
 const defaultStyle = "px-4 py-2 rounded-md font-light flex items-center"
 
-export const Button = ({text , startIcon , variant} : ButtonProps) => {
+export const Button = ({text , startIcon , variant , onClick} : ButtonProps) => {
     return (
-        <button className={`${variantFn[variant]} ${defaultStyle}`} >
-            <div className="pr-2" >
+        <button className={`${variantFn[variant]} ${defaultStyle} cursor-pointer `} onClick={onClick} >
+            <div className="pr-2  " >
                 {startIcon}
             </div>
             {text}
